@@ -173,7 +173,7 @@ function buildLines(cols, rows) {
       for (let i = 0; i < slice.length; i++) {
         const idx = start + i;
         const m = slice[i];
-        const sel = !compact && idx === state.selectedModelIdx;
+        const sel = idx === state.selectedModelIdx;
         const prefix = sel ? BG.selected : "";
         const bCol = badgeColor(m.kind);
         const memBytes = m.vramBytes ?? m.sizeBytes;
@@ -595,6 +595,8 @@ if (process.stdin.isTTY) {
     }
   });
 }
+
+process.stdout.on("resize", () => render());
 
 await refresh();
 lastFetchAt = Date.now();
