@@ -1,0 +1,38 @@
+id = "jeongsoonmin.llmon"
+name = "LLMon"
+version = "0.1.0"
+min_herdr_version = "0.7.4"
+description = "Local LLM model monitor and unload TUI plugin for Herdr (Ollama, LM Studio, LM Studio Bionic, llama.cpp, MLX/vLLM)."
+platforms = ["macos", "linux"]
+
+[[panes]]
+id = "monitor"
+title = "LLMon"
+placement = "popup"
+width = 86
+height = 28
+command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/llmon.mjs\""]
+
+[[panes]]
+id = "split"
+title = "LLMon"
+placement = "split"
+command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/llmon.mjs\" --compact"]
+
+[[actions]]
+id = "open"
+title = "Open LLMon Popup"
+contexts = ["workspace"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint monitor --placement popup --focus"]
+
+[[actions]]
+id = "open-split"
+title = "Open LLMon Split Pane"
+contexts = ["workspace"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint split --placement split --focus"]
+
+[[actions]]
+id = "unload-all"
+title = "LLMon: Unload All Local Models"
+contexts = ["workspace"]
+command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/llmon.mjs\" --unload-all"]
