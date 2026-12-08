@@ -257,8 +257,8 @@ function buildLines(cols, rows) {
 
   const help =
     state.tab === "models"
-      ? "[↑↓] select · [u/Enter] unload · [U] unload all · [r] refresh · [i] interval · [space] pause · [1/2] tabs · [q] quit"
-      : "[↑↓] select · [space] on/off · [t] test · [a] add · [E] edit · [d] delete · [R] reset · [1/2] tabs · [q] quit";
+      ? "[↑↓] nav · [u] unload · [U] all · [r] ref · [i] int · [space] pause · [1/2] · [q]"
+      : "[↑↓] nav · [space] on/off · [t] test · [a] add · [E] edit · [d] del · [R] · [q]";
   lines.push(` ${DIM}${truncatePlain(help, cols - 2)}${RESET}`);
   return lines;
 }
@@ -280,8 +280,8 @@ if (ONCE) {
   if (JSON_OUT) {
     console.log(JSON.stringify({ config: state.config, poll: state.poll }, null, 2));
   } else {
-    const cols = process.stdout.columns || 86;
-    const rows = process.stdout.rows || 26;
+    const cols = process.stdout.columns || Number(process.env.COLUMNS) || 86;
+    const rows = process.stdout.rows || Number(process.env.LINES) || 26;
     console.log(buildLines(cols, rows).join("\n"));
   }
   process.exit(0);

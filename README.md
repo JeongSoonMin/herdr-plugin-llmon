@@ -4,6 +4,8 @@ Local LLM model monitor & unload TUI plugin for [Herdr](https://herdr.dev).
 
 Displays loaded models from **Ollama**, **LM Studio**, **LM Studio Bionic** (`127.0.0.1:1235`), **llama.cpp**, **MLX / vLLM / OpenAI-compatible** servers, and custom endpoints inside a Herdr popup or split pane, with individual and batch **Unload** plus live endpoint configuration.
 
+![LLMon](preview.png)
+
 > Looking for the Herdr Desktop (`herdr-app`) sidebar mod? See [`JeongSoonMin/herdr-llmon`](https://github.com/JeongSoonMin/herdr-llmon).
 
 ## Prerequisites
