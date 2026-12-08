@@ -22,11 +22,13 @@ herdr plugin install JeongSoonMin/herdr-plugin-llmon
 
 ```toml
 [[keys.command]]
-key = "prefix+o"
+key = "prefix+shift+o"
 type = "plugin_action"
 command = "jeongsoonmin.llmon.open"
 description = "LLMon popup"
 ```
+
+> Note: `herdr plugin install` does not automatically register keybindings. After adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.llmon.open`.
 
 ## Supported Backends
 
