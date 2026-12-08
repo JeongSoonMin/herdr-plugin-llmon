@@ -1,6 +1,6 @@
 id = "jeongsoonmin.llmon"
 name = "LLMon"
-version = "0.2.0"
+version = "0.2.1"
 min_herdr_version = "0.7.4"
 description = "Local LLM model monitor and unload TUI plugin for Herdr (Ollama, LM Studio, LM Studio Bionic, llama.cpp, MLX/vLLM)."
 platforms = ["macos", "linux"]
@@ -23,13 +23,13 @@ command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/llmon.mjs\""]
 id = "open"
 title = "Open LLMon Split Pane"
 contexts = ["workspace"]
-command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint split --placement split --direction right --focus"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint split --placement split --direction down --focus"]
 
 [[actions]]
 id = "open-split"
 title = "Open LLMon Split Pane"
 contexts = ["workspace"]
-command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint split --placement split --direction right --focus"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.llmon --entrypoint split --placement split --direction down --focus"]
 
 [[actions]]
 id = "open-popup"

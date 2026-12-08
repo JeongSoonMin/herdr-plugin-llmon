@@ -10,6 +10,7 @@ import {
   enterAltScreen,
   leaveAltScreen,
   padRight,
+  truncateAnsi,
   truncatePlain,
 } from "../lib/ansi.mjs";
 import {
@@ -128,7 +129,8 @@ async function performUnloadAll() {
 }
 
 function buildLines(cols, rows) {
-  const compact = COMPACT_ARG || cols < 60 || rows < 14;
+  const compact = COMPACT_ARG || cols < 60 || rows < 10;
+  const showStrip = !compact && rows >= 12 && state.tab === "models";
   const count = state.poll.models.length;
   const totalMem = formatBytes(state.poll.totalSizeBytes);
   const summary = state.paused
@@ -145,10 +147,10 @@ function buildLines(cols, rows) {
 
   const lines = [
     `${BOLD}${FG.brightWhite} LLMon${RESET} ${summary}${tabBar}  ${DIM}(${state.intervalMs / 1000}s)${RESET}`,
-    `${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`,
+    `${FG.gray}${"─".repeat(Math.max(1, cols))}${RESET}`,
   ];
 
-  if (!compact && state.tab === "models") {
+  if (showStrip) {
     const strip = state.poll.statuses.map((st) => {
       const dot = st.online ? `${FG.green}●${RESET}` : `${FG.gray}○${RESET}`;
       const extra = st.online && st.models.length > 0 ? ` ${FG.cyan}${st.models.length}${RESET}` : "";
@@ -166,7 +168,7 @@ function buildLines(cols, rows) {
           : ` ${DIM}No local LLM server running. Press [2] to configure endpoints.${RESET}`
       );
     } else {
-      const maxRows = Math.max(3, rows - lines.length - 4);
+      const maxRows = Math.max(1, rows - lines.length - 3);
       const start = Math.max(0, Math.min(state.selectedModelIdx - Math.floor(maxRows / 2), state.poll.models.length - maxRows));
       const slice = state.poll.models.slice(start, start + maxRows);
 
@@ -203,7 +205,7 @@ function buildLines(cols, rows) {
     }
   } else {
     const statusById = new Map(state.poll.statuses.map((s) => [s.endpointId, s]));
-    const maxRows = Math.max(4, rows - lines.length - 4);
+    const maxRows = Math.max(1, rows - lines.length - 3);
     const start = Math.max(0, Math.min(state.selectedEpIdx - Math.floor(maxRows / 2), state.config.endpoints.length - maxRows));
     const slice = state.config.endpoints.slice(start, start + maxRows);
 
@@ -239,7 +241,7 @@ function buildLines(cols, rows) {
   }
 
   while (lines.length < rows - 3) lines.push("");
-  lines.push(`${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`);
+  lines.push(`${FG.gray}${"─".repeat(Math.max(1, cols))}${RESET}`);
 
   if (state.prompt) {
     if (state.prompt.kind === "confirm") {
@@ -282,7 +284,7 @@ if (ONCE) {
   } else {
     const cols = process.stdout.columns || Number(process.env.COLUMNS) || 86;
     const rows = process.stdout.rows || Number(process.env.LINES) || 26;
-    console.log(buildLines(cols, rows).join("\n"));
+    console.log(buildLines(cols, rows).slice(0, rows).map((l) => truncateAnsi(l, cols)).join("\n"));
   }
   process.exit(0);
 }
@@ -293,7 +295,7 @@ let lastFetchAt = 0;
 function render() {
   const cols = process.stdout.columns || 86;
   const rows = process.stdout.rows || 28;
-  drawScreen(buildLines(cols, rows), rows);
+  drawScreen(buildLines(cols, rows), rows, cols);
 }
 
 function cleanupAndExit(code = 0) {

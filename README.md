@@ -28,7 +28,7 @@ command = "jeongsoonmin.llmon.open"
 description = "LLMon split pane"
 ```
 
-> Note: `jeongsoonmin.llmon.open` opens LLMon in a right-hand split pane by default (use `jeongsoonmin.llmon.open-popup` for a modal popup). `herdr plugin install` does not automatically register keybindings, so after adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.llmon.open`.
+> Note: `jeongsoonmin.llmon.open` opens LLMon in a bottom split pane by default (use `jeongsoonmin.llmon.open-popup` for a modal popup). `herdr plugin install` does not automatically register keybindings, so after adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.llmon.open`.
 
 ## Supported Backends
 
